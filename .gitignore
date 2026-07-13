@@ -1,0 +1,15 @@
+# Konfigurasi Rahasia
+.env
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Data Sesi Docker/WAHA
+waha_data/
+.sessions/
+
+# OS Files
+.DS_Store
+Thumbs.db

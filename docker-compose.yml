@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: waha_bot
+    ports:
+      - "3000:3000"
+    environment:
+      # 1. Kredensial Dashboard (Ambil dari .env)
+      - WAHA_DASHBOARD_USERNAME=${WAHA_DASHBOARD_USERNAME}
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_DASHBOARD_PASSWORD}
+      
+      # 2. Kunci Keamanan API (Ambil dari .env)
+      - WAHA_API_KEY=${WAHA_API_KEY}
+      
+      # 3. AUTO-START
+      - WHATSAPP_START_SESSION=default
+      
+      # 4. Global Webhook
+      - WHATSAPP_HOOK_URL=http://host.docker.internal:5000/webhook
+      - WHATSAPP_HOOK_EVENTS=message
+      
+    # 5. Memori Permanen
+    volumes:
+      - waha_data:/app/.sessions
+
+volumes:
+  waha_data:
